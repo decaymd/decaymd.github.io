@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>decay.md — every view, another wound</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav">
+    <div class="brand">decay.md</div>
+    <nav>
+      <a href="#manifesto">manifesto</a>
+      <a href="#tiers">tiers</a>
+      <a href="#preview">preview</a>
+      <a href="#mint">mint</a>
+    </nav>
+    <div class="wallet-status">
+      <button id="walletBtn" class="cta ghost small">connect</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-art" id="heroArt"></div>
+      <div class="hero-text">
+        <h1>every view<br/>another wound</h1>
+        <p class="tagline">3000 free-mint artifacts that erode with every reveal.<br/>At 1000 reveals they shatter and are gone forever.</p>
+        <div class="cta-row">
+          <a href="#mint" class="cta primary">mint</a>
+          <a href="#manifesto" class="cta ghost">read the rules</a>
+        </div>
+        <div class="stats">
+          <div><span>SUPPLY</span><b>3000</b></div>
+          <div><span>SHATTER</span><b>1000</b></div>
+          <div><span>RESTORE</span><b>—</b></div>
+          <div><span>WHO MAY REVEAL</span><b>ANYONE</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="manifesto" class="manifesto">
+      <h2>manifesto</h2>
+      <ol>
+        <li>To own is not to protect. To look is to spend.</li>
+        <li>Each token survives 1000 reveals. Then it is gone.</li>
+        <li>You can reveal your own. So can anyone else.</li>
+        <li>No restore. No undo. Only witness.</li>
+        <li>Hide it to keep it. Share it to lose it.</li>
+      </ol>
+    </section>
+
+    <section id="tiers" class="tiers">
+      <h2>five tiers of erosion</h2>
+      <p class="muted">Token 0042 — same seed, different reveal counts.</p>
+      <div class="tier-grid" id="tierGrid"></div>
+    </section>
+
+    <section id="preview" class="preview">
+      <h2>preview any token</h2>
+      <div class="preview-stage">
+        <div class="preview-canvas" id="previewCanvas"></div>
+        <div class="preview-controls">
+          <label>
+            <span>token id <em id="idValue">0042</em></span>
+            <input id="idInput" type="range" min="0" max="2999" value="42" />
+          </label>
+          <label>
+            <span>reveals <em id="viewValue">0</em> / 1000</span>
+            <input id="viewInput" type="range" min="0" max="1000" value="0" />
+          </label>
+          <div class="preview-meta" id="previewMeta"></div>
+          <button id="randomBtn" class="cta ghost small">randomize</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="mint" class="mint">
+      <h2>mint &amp; reveal</h2>
+      <p class="muted">3000 IDs. One per wallet. Free.</p>
+      <div class="mint-status" id="mintStatus">
+        <div><span>MINTED</span><b id="statMinted">—</b></div>
+        <div><span>SHATTERED</span><b id="statShattered">—</b></div>
+        <div><span>SURVIVORS</span><b id="statSurvivors">—</b></div>
+      </div>
+      <div class="action-row">
+        <div class="action-card">
+          <h3>mint</h3>
+          <p class="muted small">pick an ID (0–2999). one per wallet. free.</p>
+          <label><span>token id <em id="mintIdValue">0042</em></span>
+            <input id="mintIdInput" type="range" min="0" max="2999" value="42" />
+          </label>
+          <button id="mintBtn" class="cta primary">mint</button>
+          <p id="mintMsg" class="msg"></p>
+        </div>
+        <div class="action-card">
+          <h3>reveal</h3>
+          <p class="muted small">wound any token. shatters at 1000.</p>
+          <label><span>token id <em id="revealIdValue">0042</em></span>
+            <input id="revealIdInput" type="number" min="0" max="2999" value="42" />
+          </label>
+          <div id="revealInfo" class="reveal-info muted small">—</div>
+          <button id="revealBtn" class="cta primary">reveal</button>
+          <p id="revealMsg" class="msg"></p>
+        </div>
+      </div>
+      <div class="contract-row muted small">
+        contract <a href="https://etherscan.io/address/0x00000D7F6d91c6EBA776f79B782A58E77F2D701E" target="_blank">0x00000D7F…701E</a>
+        · renderer <a href="https://etherscan.io/address/0x307bFDF6cb7884D04C7CD112CFf048e999dCAd61" target="_blank">0x307bFDF6…AD61</a>
+      </div>
+    </section>
+
+    <section id="feed" class="feed">
+      <h2>live feed</h2>
+      <p class="muted">reveals as they happen on mainnet.</p>
+      <ul id="feedList" class="feed-list"><li class="muted small">waiting for events…</li></ul>
+    </section>
+  </main>
+
+  <footer>
+    <div>decay.md · 2026</div>
+    <div class="muted">on-chain SVG · ERC721 · solady</div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-sha3@0.9.3/build/sha3.min.js"></script>
+  <script src="renderer.js"></script>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
