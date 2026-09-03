@@ -16,7 +16,6 @@ init();
 async function init() {
   setupHero();
   setupTiers();
-  setupPreview();
   setupMint();
   setupWallet();
   refreshStats();
@@ -50,38 +49,6 @@ function setupTiers() {
       <div class="label"><span>${s.state}</span><b>${s.label}</b></div>
     </div>
   `).join("");
-}
-
-function setupPreview() {
-  const idInput = $("idInput");
-  const viewInput = $("viewInput");
-  const idVal = $("idValue");
-  const viewVal = $("viewValue");
-  const canvas = $("previewCanvas");
-  const meta = $("previewMeta");
-
-  function update() {
-    const id = parseInt(idInput.value, 10);
-    const views = parseInt(viewInput.value, 10);
-    idVal.textContent = pad(id);
-    viewVal.textContent = views;
-    paintTo(canvas, id, views);
-    const m = R.meta(id, views, state.totalSupply || MAX_SUPPLY, MAX_SUPPLY);
-    meta.innerHTML = `
-      <div><span>state</span><b>${m.state}</b></div>
-      <div><span>tier</span><b>${m.tier} / 4</b></div>
-      <div><span>integrity</span><b>${m.integrity}%</b></div>
-      <div><span>palette</span><b>${m.paletteName}</b></div>
-    `;
-  }
-  idInput.addEventListener("input", update);
-  viewInput.addEventListener("input", update);
-  $("randomBtn").addEventListener("click", () => {
-    idInput.value = Math.floor(Math.random() * MAX_SUPPLY);
-    viewInput.value = Math.floor(Math.random() * 1001);
-    update();
-  });
-  update();
 }
 
 function setupMint() {
